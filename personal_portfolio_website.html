@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohammed Abdul Sami Siddiqui | Portfolio</title>
+  <meta name="description" content="Personal portfolio of Mohammed Abdul Sami Siddiqui" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #2563eb; /* blue */
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --card: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ---------- Layout ---------- */
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    p.section-desc {
+      color: var(--gray);
+      margin-bottom: 40px;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .nav-links a {
+      margin-left: 20px;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding-top: 140px;
+      padding-bottom: 100px;
+      background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--gray);
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+    }
+
+    .hero-card {
+      background: var(--card);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 15px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+    }
+
+    .hero-card li {
+      margin-bottom: 10px;
+      color: var(--gray);
+    }
+
+    /* ---------- About ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-box {
+      background: var(--card);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    }
+
+    /* ---------- Skills ---------- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .skill {
+      background: var(--card);
+      padding: 25px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    .skill h3 {
+      margin-bottom: 10px;
+    }
+
+    .skill p {
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    /* ---------- Projects ---------- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .project {
+      background: var(--card);
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+      transition: 0.3s;
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+    }
+
+    .project h3 {
+      margin-bottom: 10px;
+    }
+
+    .project p {
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    /* ---------- Contact ---------- */
+    .contact-box {
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: #fff;
+      padding: 50px;
+      border-radius: 25px;
+      text-align: center;
+    }
+
+    .contact-box p {
+      opacity: 0.9;
+      margin: 15px 0 30px;
+    }
+
+    .contact-box .btn {
+      background: #fff;
+      color: var(--primary);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      padding: 30px 0;
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .hero-content,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="logo">Sami.</div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div>
+        <h1>Hi, I'm <span>Mohammed Abdul Sami Siddiqui</span></h1>
+        <p>
+          Aspiring Data Analyst & AI Enthusiast passionate about leveraging
+          data to generate insights and support strategic business decisions.
+        </p>
+        <a href="#projects" class="btn">View My Work</a>
+      </div>
+
+      <div class="hero-card">
+        <h3>Quick Info</h3>
+        <ul>
+          <li>🤖 AI & LLM Data Training</li>
+          <li>🏥 Interest: AI in Business</li>
+          <li>🌍 Based in India</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2>About Me</h2>
+      <p class="section-desc">A short introduction</p>
+
+      <div class="about-grid">
+        <div class="about-box">
+          <h3>Who I Am</h3>
+          <p>
+            I am a motivated learner exploring the intersection of data,
+            artificial intelligence, and real-world problem solving.
+            I enjoy working with data, building clean visuals, and
+            continuously improving my technical and communication skills.
+          </p>
+        </div>
+
+        <div class="about-box">
+          <h3>My Goal</h3>
+          <p>
+           My goal is to develop as a skilled
+           data professional and contribute to high-impact
+           projects in business and AI analytics.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" style="background:#f1f5f9;">
+    <div class="container">
+      <h2>Skills</h2>
+      <p class="section-desc">What I work with</p>
+
+      <div class="skills-grid">
+        <div class="skill">
+          <h3>AI/LLM Data Training</h3>
+          <p>Data collection, Data Annotation and LLM Evaluation</p>
+        </div> 
+                <div class="skill">
+          <h3>Excel</h3>
+          <p>Dashboards, formulas, and data cleaning</p>
+        </div>
+        <div class="skill">
+          <h3>AI Basics</h3>
+          <p>Machine learning concepts and use-cases</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <h2>Projects</h2>
+      <p class="section-desc">Some things I've worked on</p>
+
+      <div class="projects-grid">
+        <div class="project">
+           <h3>AI/LLM Data Training</h3>
+          <p>Data collection, Data Annotation and LLM Evaluation</p>
+        </div>
+        <div class="project">
+          <h3>AI Tutor Concepts</h3>
+          <p>
+            Explored ideas for AI-powered tutoring systems focused on
+            personalized learning.
+          </p>
+        </div>
+        <div class="project">
+          <h3>Portfolio Website</h3>
+          <p>
+            Designed and built a clean, responsive single-page portfolio
+            using only HTML and CSS.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <h2>Let's Connect</h2>
+        <p>
+          Interested in collaboration, opportunities, or just a quick chat?
+        </p>
+        <a href="mailto:imohammedsami13@gmail.com" class="btn">Email Me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      © 2025 Mohammed Abdul Sami Siddiqui. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
